@@ -20,7 +20,7 @@ The system combines an ESP32, MQTT, MCP (Model Context Protocol), and a local La
 
 ## Architecture
 
-*(Architecture diagram coming soon)*
+![Architecture](docs/images/architecture_v1.png)
 
 ## Technology Stack
 
