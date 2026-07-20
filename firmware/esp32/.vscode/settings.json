@@ -4,13 +4,9 @@
   "idf.openOcdConfigs": [
     "board/esp32-bridge.cfg"
   ],
-  "idf.portWin": "COM4",
-  "idf.currentSetup": "C:\\Users\\jjpv_\\esp\\esp-idf",
+  "idf.portWin": "detect",
+  "idf.currentSetup": "C:/Espressif/frameworks/esp-idf-v5.0.1/",
   "idf.customExtraVars": {
-    "OPENOCD_SCRIPTS": "C:\\Users\\jjpv_\\.espressif\\tools\\openocd-esp32\\v0.11.0-esp32-20221026/openocd-esp32/share/openocd/scripts",
-    "IDF_CCACHE_ENABLE": "1",
-    "ESP_ROM_ELF_DIR": "C:\\Users\\jjpv_\\.espressif\\tools\\esp-rom-elfs\\20220823/",
     "IDF_TARGET": "esp32"
   },
-  "idf.flashType": "UART"
 }
