@@ -11,6 +11,19 @@ static const char *TAG = "WiFi";
 
 static bool s_wifi_connected = false;
 
+static void wifi_event_handler(
+    void *arg,
+    esp_event_base_t event_base,
+    int32_t event_id,
+    void *event_data);
+
+static void ip_event_handler(
+    void *arg,
+    esp_event_base_t event_base,
+    int32_t event_id,
+    void *event_data);
+
+
 esp_err_t wifi_manager_init(void){
 
     ESP_LOGI(TAG, "Initializing WiFi manager ...");
@@ -26,12 +39,14 @@ esp_err_t wifi_manager_init(void){
 
     ESP_ERROR_CHECK(ret);
 
-    // Initialize esp_netif
+    // Network interface initialization
     ESP_ERROR_CHECK(esp_netif_init());
-
-    //Create default event loop
     ESP_ERROR_CHECK(esp_event_loop_create_default());
-
+    esp_netif_create_default_wifi_sta();
+    
+    // Initialization of wifi with default config
+    wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
+    ESP_ERROR_CHECK(esp_wifi_init(&cfg));
    
     return ESP_OK;
 }
