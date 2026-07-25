@@ -1,0 +1,5 @@
+menu "Workshop Assistant"
+
+    rsource "components/wifi_manager/Kconfig"
+        
+endmenu

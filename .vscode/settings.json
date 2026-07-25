@@ -1,3 +1,4 @@
 {
-    "idf.currentSetup": "C:\\Users\\jjpv_\\esp\\esp-idf"
+    "idf.currentSetup": "C:\\Users\\jjpv_\\esp\\esp-idf",
+    "cmake.sourceDirectory": "C:/Users/jjpv_/esp/projects/electronics-workshop-assistant/firmware/esp32"
 }

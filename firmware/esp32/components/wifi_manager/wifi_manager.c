@@ -7,8 +7,8 @@
 #include "nvs_flash.h"
 #include <string.h>
 
-#define WIFI_SSID "Jhonsep"
-#define WIFI_PASSWORD "Pz91Vs82Vnzla37"
+#define WIFI_SSID "SSID"
+#define WIFI_PASSWORD "PASSWORD"
 
 
 static const char *TAG = "WiFi";

@@ -1,4 +1,4 @@
-idf_component_register(SRCS "wifi_manger.c"
+idf_component_register(SRCS "wifi_manager.c"
                     INCLUDE_DIRS "include"
                     REQUIRES 
                         esp_wifi
