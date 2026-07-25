@@ -5,6 +5,10 @@
 #include "esp_netif.h"
 #include "esp_wifi.h"
 #include "nvs_flash.h"
+#include <string.h>
+
+#define WIFI_SSID "Jhonsep"
+#define WIFI_PASSWORD "Pz91Vs82Vnzla37"
 
 
 static const char *TAG = "WiFi";
@@ -92,6 +96,7 @@ static esp_err_t wifi_init_driver(void){
     return ESP_OK;
 }
 
+// Register wifi and ip events
 static esp_err_t wifi_register_events(void){
     
     ESP_ERROR_CHECK(
@@ -116,9 +121,33 @@ static esp_err_t wifi_register_events(void){
 }
 
 static esp_err_t wifi_start(void){
+    wifi_config_t wifi_config = {
+        .sta = {
+           .threshold.authmode = WIFI_AUTH_WPA2_PSK,
+        },
+    };
+
+    strncpy((char *)wifi_config.sta.ssid,
+        WIFI_SSID,
+        sizeof(wifi_config.sta.ssid));
+    
+    strncpy((char *)wifi_config.sta.password,
+        WIFI_PASSWORD,
+        sizeof(wifi_config.sta.password));
+
+    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
+
+    ESP_ERROR_CHECK(
+    esp_wifi_set_config(
+        WIFI_IF_STA,
+        &wifi_config));
+
+    ESP_ERROR_CHECK(esp_wifi_start());
+    
     return ESP_OK;
 }
 
+// Event handler for wifi events
 static void wifi_event_handler(
     void *arg,
     esp_event_base_t event_base,
@@ -127,7 +156,8 @@ static void wifi_event_handler(
 
     switch(event_id){
         case WIFI_EVENT_STA_START:
-            ESP_LOGI(TAG, "wifi started");
+            ESP_LOGI(TAG, "WiFi started, connecting...");
+            ESP_ERROR_CHECK(esp_wifi_connect());
             break;
         case WIFI_EVENT_STA_DISCONNECTED:
             ESP_LOGI(TAG, "Disconnected");
@@ -138,6 +168,7 @@ static void wifi_event_handler(
     }
 }
 
+// Event handler for ip events
 static void ip_event_handler(
     void *arg,
     esp_event_base_t event_base,
