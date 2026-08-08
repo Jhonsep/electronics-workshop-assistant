@@ -53,3 +53,28 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Enviroment / secrrets
+.env
+.env.*
+!.env.example
+
+# Openclaw local state and credentials
+.openclaw/
+openclaw.json
+openclaw.local.json
+auth-profiles.json
+models.json
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local LLM files
+.gguf
