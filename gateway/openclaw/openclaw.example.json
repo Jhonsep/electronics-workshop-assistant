@@ -1,0 +1,121 @@
+{
+  "gateway": {
+    "port": 18789,
+    "bind": "loopback",
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "<GATEWAY_TOKEN>"
+    }
+  },
+
+  "agents": {
+    "defaults": {
+      "workspace": "<ABSOLUTE_PATH_TO_WORKSPACE_INVENTORY>",
+
+      "model": {
+        "primary": "ollama/qwen2.5:1.5b"
+      },
+
+      "models": {
+        "ollama/qwen2.5:1.5b": {}
+      },
+
+      "skills": [],
+
+      "compaction": {
+        "mode": "default",
+        "reserveTokens": 512,
+        "reserveTokensFloor": 0,
+        "keepRecentTokens": 1024,
+        "memoryFlush": {
+          "enabled": false
+        }
+      }
+    }
+  },
+
+  "tools": {
+    "profile": "minimal"
+  },
+
+  "plugins": {
+    "entries": {
+      "ollama": {
+        "enabled": true
+      },
+      "telegram": {
+        "enabled": true
+      }
+    }
+  },
+
+  "models": {
+    "mode": "merge",
+
+    "providers": {
+      "ollama": {
+        "baseUrl": "http://<WINDOWS_HOST_IP>:11434",
+        "api": "ollama",
+        "apiKey": "OLLAMA_API_KEY",
+
+        "models": [
+          {
+            "id": "qwen2.5:1.5b",
+            "name": "qwen2.5:1.5b",
+            "reasoning": false,
+
+            "input": [
+              "text"
+            ],
+
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+
+            "contextWindow": 4096,
+            "maxTokens": 512,
+
+            "compat": {
+              "supportsTools": true,
+              "supportsUsageInStreaming": true
+            },
+
+            "params": {
+              "num_ctx": 4096,
+              "num_predict": 512,
+              "temperature": 0,
+              "keep_alive": "30m"
+            }
+          }
+        ]
+      }
+    }
+  },
+
+  "auth": {
+    "profiles": {
+      "ollama:default": {
+        "provider": "ollama",
+        "mode": "api_key"
+      }
+    }
+  },
+
+  "channels": {
+    "telegram": {
+      "enabled": true,
+
+      "groups": {
+        "*": {
+          "requireMention": true
+        }
+      },
+
+      "botToken": "<TELEGRAM_BOT_TOKEN>"
+    }
+  }
+}
